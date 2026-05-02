@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="mainContainer" prefHeight="650" prefWidth="900" spacing="10" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="taskmanagementsystem.MainController">
+
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <MenuBar>
+        <Menu text="File">
+            <MenuItem onAction="#handleExit" text="Exit" />
+        </Menu>
+
+        <Menu text="Appearance">
+            <MenuItem onAction="#handleFontSize14" text="Font Size 14" />
+            <MenuItem onAction="#handleFontSize18" text="Font Size 18" />
+            <MenuItem onAction="#handleBold" text="Bold" />
+            <MenuItem onAction="#handleNormal" text="Normal" />
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem onAction="#handleAbout" text="About" />
+        </Menu>
+    </MenuBar>
+
+    <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Task Management System" />
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="titleField" promptText="Enter task title" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <ComboBox fx:id="statusComboBox" prefWidth="150" promptText="open / closed" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <Label text="Added By:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="addedByField" promptText="Enter user name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Date:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <DatePicker fx:id="datePicker" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+        <Button onAction="#handleAddTask" text="Add Task" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="List of Tasks" />
+
+    <ListView fx:id="taskListView" prefHeight="230" />
+
+    <FlowPane hgap="10" vgap="10">
+        <Button onAction="#handleShowUserTasks" text="Show User Tasks" />
+        <Button onAction="#handleShowEarliestTasks" text="Earliest 4 Tasks" />
+        <Button onAction="#handleShowASevenLetterTasks" text="A-7 Letter Tasks" />
+        <Button onAction="#handleShowMostActiveUser" text="Most Active User" />
+        <Button onAction="#handleCountOpenClosed" text="Count Open / Closed" />
+        <Button onAction="#handleCountTasksByUser" text="Count User Tasks" />
+    </FlowPane>
+
+    <HBox spacing="25">
+        <Label fx:id="totalTasksLabel" text="Total Tasks: 0" />
+        <Label fx:id="openTasksLabel" text="Open: 0" />
+        <Label fx:id="closedTasksLabel" text="Closed: 0" />
+    </HBox>
+
+    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Results" />
+
+    <TextArea fx:id="resultArea" prefHeight="120" promptText="Results will appear here..." />
+
+</VBox>
